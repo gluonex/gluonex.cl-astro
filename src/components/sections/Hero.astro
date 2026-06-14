@@ -1,193 +1,171 @@
 ---
-
+import { ArrowRight, ArrowUpRight } from "@lucide/astro";
+import Tag from "../Tag.astro";
 ---
 
 <section
   id="hero"
   class="relative min-h-screen flex items-center pt-24 overflow-hidden bg-surface"
 >
+  <!-- Background: single subtle orb -->
   <div class="absolute inset-0 z-0 pointer-events-none">
-    <!-- Dots pattern -->
-    <div
-      class="absolute inset-0 bg-[radial-gradient(var(--color-primary)_1px,transparent_1px)] bg-size-[40px_40px] opacity-[0.05]"
-    >
-    </div>
-
-    <!-- CSS-only orbs: colores desde variables del tema, sin hex hardcodeados -->
-    <!-- Opacidades distintas por modo: light ~12%, dark ~32% (fondo oscuro amplifica el brillo) -->
-    <div class="hero-bg-orb hero-bg-orb-1"></div>
-    <div class="hero-bg-orb hero-bg-orb-2"></div>
-    <div class="hero-bg-orb hero-bg-orb-3"></div>
-    <div class="hero-bg-orb hero-bg-orb-4"></div>
+    <div class="absolute top-1/2 -right-20 w-[55vw] h-[55vw] max-w-[500px] max-h-[500px] -translate-y-1/2 bg-secondary/8 dark:bg-primary/10 rounded-full blur-[100px] animate-hero-pulse"></div>
   </div>
 
-  <div
-    class="container mx-auto px-6 lg:px-12 relative z-10 flex flex-col items-center text-center"
-  >
-    <div class="max-w-4xl flex flex-col items-center animate-on-scroll">
-      <span
-        class="inline-block bg-primary/10 text-primary px-4 py-1.5 rounded-full text-[10px] md:text-xs font-bold tracking-widest uppercase mb-6"
-      >
-        Agencia de Servicios TI
-      </span>
-      <h1
-        class="text-5xl md:text-7xl lg:text-8xl font-extrabold text-base-content leading-[1.05] tracking-tighter mb-8"
-      >
-        Soluciones de alto nivel
-        <span
-          class="bg-linear-to-r from-secondary to-info dark:from-primary dark:to-primary/50 bg-clip-text text-transparent pr-2 inline-block"
-        >
-          a tu alcance.</span
-        >
-      </h1>
-      <p
-        class="text-base md:text-xl text-base-content/70 max-w-2xl leading-relaxed mb-12 font-medium"
-      >
-        Impulsa tu pyme o startup con desarrollo de software a medida.
-        Combinamos diseño atractivo y tecnología escalable ajustados a tu
-        presupuesto.
-      </p>
-      <div class="flex flex-wrap justify-center gap-6">
-        <a
-          href="#contact"
-          class="dark:text-accent-content text-base relative group bg-secondary text-white px-6 md:px-10 py-3 md:py-5 rounded-xl md:text-lg font-bold shadow-2xl hover:scale-105 transition-transform dark:bg-primary"
-        >
-          <span class="relative z-10 dark:text-dark">Cotizar Proyectos</span>
-        </a>
-        <a
-          href="#services"
-          class="relative group bg-surface border border-base-300 hover:border-transparent px-6 md:px-10 py-3 md:py-5 rounded-xl text-base md:text-lg font-bold transition-all duration-500 text-secondary dark:text-primary"
-        >
-          <div
-            class="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-            style="padding:2px;background:linear-gradient(to bottom right, var(--color-primary), var(--color-secondary));-webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude"
-          >
-          </div>
+  <!-- Thin bottom divider line -->
+  <div class="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-base-300/50 to-transparent z-0"></div>
 
-          <span class="relative z-10">Conocer Servicios</span>
-        </a>
+  <div class="container mx-auto px-6 lg:px-12 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center min-h-[calc(100vh-6rem)]">
+
+      <!-- LEFT COLUMN: Text content -->
+      <div class="lg:col-span-7 flex flex-col justify-center animate-on-scroll">
+        <Tag class="mb-6 w-fit">
+          Agencia de Servicios TI
+        </Tag>
+
+        <h1
+          class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-base-content leading-[1.05] tracking-tighter mb-6"
+        >
+          Soluciones de alto nivel
+          <span class="block bg-linear-to-r from-secondary to-info dark:from-primary dark:to-warning bg-clip-text text-transparent">
+            a tu alcance.
+          </span>
+        </h1>
+
+        <p
+          class="text-base md:text-lg text-base-content/60 max-w-lg leading-relaxed mb-10 font-normal"
+        >
+          Impulsa tu pyme o startup con desarrollo de software a medida.
+          Combinamos diseño atractivo y tecnología escalable ajustados a tu
+          presupuesto.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8">
+          <a
+            href="#contact"
+            class="group inline-flex items-center gap-3 bg-secondary dark:bg-primary text-white px-8 py-4 rounded-full text-base md:text-lg font-bold hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 shadow-lg"
+          >
+            Cotizar Proyectos
+            <ArrowRight class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+          </a>
+
+          <a
+            href="#services"
+            class="group inline-flex items-center gap-1 text-base md:text-lg font-medium text-secondary dark:text-primary hover:underline underline-offset-4 decoration-2 transition-all duration-300"
+          >
+            Conocer Servicios
+            <ArrowUpRight class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+          </a>
+        </div>
       </div>
+
+      <!-- RIGHT COLUMN: "El Gluón" visual -->
+      <div class="lg:col-span-5 relative flex items-center justify-center animate-on-scroll hidden md:flex">
+        <div class="relative w-full max-w-[460px] aspect-square">
+          <!-- Orb 1: Large diffuse background glow -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75%] aspect-square bg-secondary/20 dark:bg-primary/25 rounded-full blur-3xl animate-gluon-pulse"></div>
+          <!-- Orb 2: Inner softer glow -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] aspect-square bg-info/25 dark:bg-warning/25 rounded-full blur-2xl animate-gluon-pulse-delayed"></div>
+          <!-- Orb 3: Core bright spot -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[12%] aspect-square bg-secondary/40 dark:bg-primary/40 rounded-full blur-lg animate-gluon-pulse"></div>
+
+          <!-- SVG: Network of nodes -->
+          <svg viewBox="0 0 400 400" class="absolute inset-0 w-full h-full" style="overflow: visible;" aria-hidden="true">
+            <!-- SVG filter for glow on nodes -->
+            <defs>
+              <filter id="node-glow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+
+            <!-- ===== Primary connections (center → peripheral) ===== -->
+            <line x1="200" y1="200" x2="70" y2="100" class="stroke-secondary/15 dark:stroke-primary/15 animate-line-pulse" stroke-width="0.8" stroke-linecap="round" />
+            <line x1="200" y1="200" x2="340" y2="90" class="stroke-secondary/15 dark:stroke-primary/15 animate-line-pulse" stroke-width="0.8" stroke-linecap="round" style="animation-delay: 0.5s" />
+            <line x1="200" y1="200" x2="360" y2="220" class="stroke-secondary/15 dark:stroke-primary/15 animate-line-pulse" stroke-width="0.8" stroke-linecap="round" style="animation-delay: 1s" />
+            <line x1="200" y1="200" x2="300" y2="340" class="stroke-secondary/15 dark:stroke-primary/15 animate-line-pulse" stroke-width="0.8" stroke-linecap="round" style="animation-delay: 1.5s" />
+            <line x1="200" y1="200" x2="150" y2="350" class="stroke-secondary/15 dark:stroke-primary/15 animate-line-pulse" stroke-width="0.8" stroke-linecap="round" style="animation-delay: 2s" />
+            <line x1="200" y1="200" x2="50" y2="250" class="stroke-secondary/15 dark:stroke-primary/15 animate-line-pulse" stroke-width="0.8" stroke-linecap="round" style="animation-delay: 2.5s" />
+
+            <!-- ===== Secondary connections (peripheral ↔ peripheral) ===== -->
+            <line x1="70" y1="100" x2="340" y2="90" class="stroke-secondary/8 dark:stroke-primary/8" stroke-width="0.5" stroke-linecap="round" />
+            <line x1="360" y1="220" x2="50" y2="250" class="stroke-secondary/8 dark:stroke-primary/8" stroke-width="0.5" stroke-linecap="round" />
+            <line x1="300" y1="340" x2="150" y2="350" class="stroke-secondary/8 dark:stroke-primary/8" stroke-width="0.5" stroke-linecap="round" />
+
+            <!-- ===== Peripheral nodes ===== -->
+            <circle cx="70" cy="100" r="3" class="fill-info/70 dark:fill-warning/70 animate-node-pulse" style="animation-delay: 0s" />
+            <circle cx="340" cy="90" r="2.5" class="fill-info/60 dark:fill-warning/60 animate-node-pulse" style="animation-delay: 0.8s" />
+            <circle cx="360" cy="220" r="3.5" class="fill-info/70 dark:fill-warning/70 animate-node-pulse" style="animation-delay: 1.6s" />
+            <circle cx="300" cy="340" r="2" class="fill-info/50 dark:fill-warning/50 animate-node-pulse" style="animation-delay: 2.4s" />
+            <circle cx="150" cy="350" r="3" class="fill-info/70 dark:fill-warning/70 animate-node-pulse" style="animation-delay: 3.2s" />
+            <circle cx="50" cy="250" r="2.5" class="fill-info/60 dark:fill-warning/60 animate-node-pulse" style="animation-delay: 4s" />
+
+            <!-- ===== Central node (The Gluon) ===== -->
+            <!-- Glow ring -->
+            <circle cx="200" cy="200" r="14" class="fill-none stroke-secondary/15 dark:stroke-primary/15" stroke-width="0.5" />
+            <!-- Core -->
+            <circle cx="200" cy="200" r="5" class="fill-secondary/90 dark:fill-primary/90 animate-node-pulse-center" filter="url(#node-glow)" />
+            <!-- Inner highlight dot -->
+            <circle cx="198" cy="198" r="1.5" class="fill-base-100 dark:fill-base-100" opacity="0.4" />
+          </svg>
+
+          <!-- Floating label "Gluon" (subtle text watermark) -->
+          <div class="absolute bottom-[8%] left-1/2 -translate-x-1/2 text-center opacity-40">
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile visual: subtle orbs only (no SVG) -->
+      <div class="md:hidden absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[15%] right-[5%] w-40 h-40 rounded-full bg-secondary/10 dark:bg-primary/10 blur-3xl animate-gluon-pulse"></div>
+        <div class="absolute bottom-[25%] left-[10%] w-32 h-32 rounded-full bg-info/10 dark:bg-warning/10 blur-2xl animate-gluon-pulse-delayed"></div>
+      </div>
+
     </div>
   </div>
 </section>
 
-<style is:global>
-  /* ── Hero background orbs ─────────────────────────────────────────────────
-     Light mode: secondary (azul grisáceo #475a68) a ~22-28% — visible sobre blanco.
-     Dark mode:  primary (gold #b8a982) a ~27-34% — warm glow sobre fondo oscuro.
-     color-mix() usa las variables del tema: sin hex hardcodeados.
-  ───────────────────────────────────────────────────────────────────────── */
-
-  .hero-bg-orb {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
+<style>
+  /* ===== Gluon Orb Pulse ===== */
+  @keyframes gluon-pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.04); }
+  }
+  .animate-gluon-pulse {
+    animation: gluon-pulse 10s ease-in-out infinite;
   }
 
-  /* Orb 1 — grande, inferior-izquierda */
-  .hero-bg-orb-1 {
-    width: max(280px, 45vw);
-    height: max(280px, 45vw);
-    bottom: -15%;
-    left: -8%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-secondary) 25%, transparent) 0%,
-      transparent 70%
-    );
-    filter: blur(clamp(25px, 3vw, 50px));
-    animation: hero-orb-pulse 8s ease-in-out infinite;
+  /* Delayed orb pulse */
+  .animate-gluon-pulse-delayed {
+    animation: gluon-pulse 10s ease-in-out infinite;
+    animation-delay: 2s;
   }
 
-  /* Orb 2 — pequeño, centro-izquierda */
-  .hero-bg-orb-2 {
-    width: max(140px, 17vw);
-    height: max(140px, 17vw);
-    top: 42%;
-    left: 24%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-secondary) 20%, transparent) 0%,
-      transparent 70%
-    );
-    filter: blur(clamp(20px, 2.5vw, 50px));
-    animation: hero-orb-pulse 7s ease-in-out infinite alternate;
+  /* ===== Node Pulse ===== */
+  @keyframes node-pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.9; }
+  }
+  .animate-node-pulse {
+    animation: node-pulse 4s ease-in-out infinite;
   }
 
-  /* Orb 3 — grande, superior-derecha */
-  .hero-bg-orb-3 {
-    width: max(240px, 37vw);
-    height: max(240px, 37vw);
-    top: -12%;
-    right: 14%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-secondary) 22%, transparent) 0%,
-      transparent 70%
-    );
-    filter: blur(clamp(25px, 3vw, 55px));
-    animation: hero-orb-pulse 10s ease-in-out infinite alternate-reverse;
+  /* Center node pulse (stronger) */
+  @keyframes node-pulse-center {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+  .animate-node-pulse-center {
+    animation: node-pulse-center 3s ease-in-out infinite;
   }
 
-  /* Orb 4 — muy grande, derecha (azul grisáceo dominante con toque dorado) */
-  .hero-bg-orb-4 {
-    width: max(320px, 50vw);
-    height: max(320px, 50vw);
-    top: 22%;
-    right: -12%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-secondary) 28%, transparent) 0%,
-      color-mix(in srgb, var(--color-primary) 10%, transparent) 50%,
-      transparent 70%
-    );
-    filter: blur(clamp(30px, 4vw, 60px));
-    animation: hero-orb-pulse 12s ease-in-out infinite;
+  /* ===== Line Pulse ===== */
+  @keyframes line-pulse {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 0.35; }
   }
-
-  /* ── Dark mode: primary (gold) a mayor opacidad ─── */
-
-  .dark .hero-bg-orb-1 {
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-primary) 34%, transparent) 0%,
-      transparent 70%
-    );
-  }
-
-  .dark .hero-bg-orb-2 {
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-primary) 27%, transparent) 0%,
-      transparent 70%
-    );
-  }
-
-  .dark .hero-bg-orb-3 {
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-primary) 30%, transparent) 0%,
-      transparent 70%
-    );
-  }
-
-  .dark .hero-bg-orb-4 {
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-secondary) 24%, transparent) 0%,
-      color-mix(in srgb, var(--color-primary) 19%, transparent) 45%,
-      transparent 70%
-    );
-  }
-
-  /* Animación suave de respiración — solo opacity, sin transform */
-  @keyframes hero-orb-pulse {
-    0%,
-    100% {
-      opacity: 0.75;
-    }
-    50% {
-      opacity: 1;
-    }
+  .animate-line-pulse {
+    animation: line-pulse 5s ease-in-out infinite;
   }
 </style>

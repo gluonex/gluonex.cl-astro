@@ -1,13 +1,24 @@
 ---
 import { Menu, X } from "@lucide/astro";
+
+const WHATSAPP_NUMBER = "56973789128";
+const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=Hola%20GluonEX%2C%20quiero%20cotizar%20un%20proyecto.`;
+
+const navLinks = [
+  { href: "#hero", label: "Inicio" },
+  { href: "#about", label: "Nosotros" },
+  { href: "#services", label: "Servicios" },
+  { href: "#team", label: "Equipo" },
+  { href: "#contact", label: "Contacto" },
+];
 ---
 
 <header
-  class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-base-300/50 shadow-[0_4px_40px_-15px_rgba(0,0,0,0.05)]"
+  class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-base-300/20 transition-all duration-300"
 >
-  <nav
-    class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between py-5"
-  >
+    <nav
+      class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between py-4"
+    >
     <a href="/" class="relative z-50">
       <img
         src="/logo-texto-light.webp"
@@ -25,73 +36,56 @@ import { Menu, X } from "@lucide/astro";
       />
     </a>
 
-    <div class="hidden lg:flex items-center space-x-8 xl:space-x-12">
-      <a
-        href="#hero"
-        class="text-base-content hover:text-primary font-semibold tracking-tight transition-colors"
-        >Inicio</a
-      >
-      <a
-        href="#about"
-        class="text-base-content hover:text-primary font-semibold tracking-tight transition-colors"
-        >Nosotros</a
-      >
-      <a
-        href="#services"
-        class="text-base-content hover:text-primary font-semibold tracking-tight transition-colors"
-        >Servicios</a
-      >
-
-      <a
-        href="#team"
-        class="text-base-content hover:text-primary font-semibold tracking-tight transition-colors"
-      >
-        Equipo
-      </a>
-
-      <a
-        href="#contact"
-        class="text-base-content hover:text-primary font-semibold tracking-tight transition-colors"
-        >Contáctanos</a
-      >
+    <div class="hidden lg:flex items-center gap-6 xl:gap-8">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-base-content/70 hover:text-base-content font-medium tracking-tight transition-colors relative group text-[0.9rem] "
+          >
+            {link.label}
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-secondary dark:bg-primary group-hover:w-full transition-all duration-300"/>
+          </a>
+        ))
+      }
     </div>
+
 
     <button
       id="menu-toggle"
-      class="lg:hidden relative z-50 text-base-content hover:text-primary transition-colors p-2"
+      class="lg:hidden relative z-50 text-base-content hover:text-secondary dark:hover:text-primary transition-colors p-2"
       aria-label="Alternar menú"
     >
-      <Menu id="icon-open" class="w-7 h-7" />
-      <X id="icon-close" class="w-7 h-7 hidden" />
+      <Menu id="icon-open" class="w-6 h-6" />
+      <X id="icon-close" class="w-6 h-6 hidden" />
     </button>
   </nav>
 </header>
 
 <div
   id="mobile-menu"
-  class="lg:hidden fixed inset-0 top-18.25 bg-surface z-40 transform translate-x-full transition-transform duration-300 ease-out"
+  class="lg:hidden fixed inset-0 top-[73px] bg-surface/95 backdrop-blur-lg z-40 opacity-0 pointer-events-none transition-all duration-300 ease-out"
 >
-  <div class="flex flex-col items-center justify-start pt-12 space-y-8 px-6">
+  <div class="flex flex-col items-center justify-center h-full gap-8 px-6">
+    {
+      navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-xl text-base-content/80 hover:text-secondary dark:hover:text-primary font-medium tracking-tight transition-colors mobile-nav-link"
+        >
+          {link.label}
+        </a>
+      ))
+    }
+
     <a
-      href="#hero"
-      class="text-2xl text-base-content hover:text-primary font-semibold tracking-tight transition-colors mobile-nav-link"
-      >Inicio</a
+      href={whatsappHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="bg-secondary dark:bg-primary text-white text-base font-bold px-8 py-3 rounded-full hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 mt-4"
     >
-    <a
-      href="#about"
-      class="text-2xl text-base-content hover:text-primary font-semibold tracking-tight transition-colors mobile-nav-link"
-      >Nosotros</a
-    >
-    <a
-      href="#services"
-      class="text-2xl text-base-content hover:text-primary font-semibold tracking-tight transition-colors mobile-nav-link"
-      >Servicios</a
-    >
-    <a
-      href="#contact"
-      class="text-2xl text-base-content hover:text-primary font-semibold tracking-tight transition-colors mobile-nav-link"
-      >Contáctanos</a
-    >
+      Cotizar Ahora
+    </a>
   </div>
 </div>
 
@@ -106,14 +100,14 @@ import { Menu, X } from "@lucide/astro";
     function updateMenu(open) {
       isOpen = open;
       if (open) {
-        menu.classList.remove("translate-x-full");
-        menu.classList.add("translate-x-0");
+        menu.classList.remove("opacity-0", "pointer-events-none");
+        menu.classList.add("opacity-100", "pointer-events-auto");
         iconOpen.classList.add("hidden");
         iconClose.classList.remove("hidden");
         document.body.style.overflow = "hidden";
       } else {
-        menu.classList.add("translate-x-full");
-        menu.classList.remove("translate-x-0");
+        menu.classList.add("opacity-0", "pointer-events-none");
+        menu.classList.remove("opacity-100", "pointer-events-auto");
         iconOpen.classList.remove("hidden");
         iconClose.classList.add("hidden");
         document.body.style.overflow = "";
