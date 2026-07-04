@@ -1,21 +1,6 @@
 ---
 import { ArrowRight, ShieldCheck, Zap } from "@lucide/astro";
-
-const features = [
-  "Diseño 100% a medida (sin templates)",
-  "Hasta 6 secciones / 1 página",
-  "Dominio .cl incluido por 1 año",
-  "Hosting gratuito (Cloudflare Pages / Netlify) por 12 meses",
-  "SEO técnico completo: meta tags, datos estructurados, sitemap y Open Graph",
-  "Código fuente 100% tuyo, entregado al finalizar",
-  "Contenido optimizado y copy persuasivo",
-  "Pixel de Meta (si lo necesitas) y Google Analytics",
-  "Integración WhatsApp / Forms / Google Maps",
-  "Revisiones hasta conformidad (cumplimos lo prometido)",
-] as const;
-
-const whatsappHref =
-  "https://wa.me/56973789128?text=Hola%20GluonEX%2C%20quiero%20contratar%20el%20servicio%20de%20Landing%20Page%20por%20%24119.990%20%2B%20IVA.";
+import { LANDING_PRICING } from "../../lib/landing";
 ---
 
 <section
@@ -39,8 +24,8 @@ const whatsappHref =
     <!-- HEADER -->
     <div class="flex flex-col items-center text-center mb-16 lg:mb-24 animate-fade-in-up">
       <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-base-content tracking-tighter uppercase leading-none">
-        Un Solo Plan.<br />
-        <span class="text-secondary dark:text-primary">Cero Ambigüedad.</span>
+        {LANDING_PRICING.headline[0]}<br />
+        <span class="text-secondary dark:text-primary">{LANDING_PRICING.headline[1]}</span>
       </h2>
     </div>
 
@@ -58,37 +43,37 @@ const whatsappHref =
           <!-- Etiqueta técnica (Estilo código de barras) -->
           <div class="flex items-center gap-2 mb-8 text-base-content/40 font-mono text-xs uppercase tracking-widest">
             <span class="w-8 h-px bg-base-content/20"></span>
-            GLUONEX-LANDING-01
+            {LANDING_PRICING.productCode}
           </div>
 
           <!-- Bloque de Precio Monstruoso -->
           <div class="mb-2 flex items-start gap-2">
             <span class="text-4xl lg:text-5xl font-black text-base-content/50 mt-2 lg:mt-4">$</span>
             <span class="text-[5rem] lg:text-[7rem] font-black tracking-tighter text-base-content leading-[0.8]">
-              119.990
+               {LANDING_PRICING.price}
             </span>
           </div>
 
           <div class="flex items-center gap-3 mb-3">
             <span class="text-lg lg:text-xl font-bold text-secondary dark:text-primary tracking-widest uppercase mb-0.5">
-              OFERTA ESPECIAL
+              {LANDING_PRICING.priceLabel}
             </span>
             <span class="text-xl font-bold text-base-content/40 line-through decoration-2">
-              $149.990
+              {LANDING_PRICING.crossedPrice}
             </span>
           </div>
 
           <p class="text-sm text-base-content/60 mb-6 font-medium">
-            Precio final · Servicio exento de IVA
+            {LANDING_PRICING.priceNote}
           </p>
 
           <p class="text-lg font-medium text-base-content/70 leading-relaxed mb-12 max-w-sm">
-            Pago único. Sin mensualidades trampa, sin contratos de amarre. Tu web es tuya para siempre.
+            {LANDING_PRICING.pitch}
           </p>
 
           <!-- CTA Monolítico -->
           <a
-            href={whatsappHref}
+            href={LANDING_PRICING.cta.href}
             target="_blank"
             rel="noopener noreferrer"
             class="group relative flex items-center justify-between w-full bg-secondary dark:bg-primary text-white p-6 lg:p-8 rounded-2xl lg:rounded-3xl hover:scale-[1.02] transition-all duration-300 shadow-[0_20px_40px_-10px_rgba(var(--color-secondary-rgb),0.4)] dark:shadow-[0_20px_40px_-10px_rgba(var(--color-primary-rgb),0.4)] overflow-hidden"
@@ -97,7 +82,7 @@ const whatsappHref =
             <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
 
             <span class="relative z-10 text-xl lg:text-2xl font-black uppercase tracking-wide">
-              Contratar Ahora
+              {LANDING_PRICING.cta.label}
             </span>
             <div class="relative z-10 w-12 h-12 bg-white/20 rounded-full flex items-center justify-center group-hover:translate-x-2 transition-transform duration-300">
               <ArrowRight class="w-6 h-6 text-white" />
@@ -108,11 +93,11 @@ const whatsappHref =
           <div class="flex flex-col gap-3 mt-8">
             <div class="flex items-center gap-3 text-sm font-medium text-base-content/60">
               <ShieldCheck class="w-5 h-5 text-secondary dark:text-primary" />
-              Garantía de satisfacción
+              {LANDING_PRICING.trustBadges[0].text}
             </div>
             <div class="flex items-center gap-3 text-sm font-medium text-base-content/60">
               <Zap class="w-5 h-5 text-secondary dark:text-primary" />
-              Entrega ágil en 7-10 días
+              {LANDING_PRICING.trustBadges[1].text}
             </div>
           </div>
 
@@ -124,14 +109,14 @@ const whatsappHref =
         <div class="lg:col-span-7 p-8 lg:p-16 flex flex-col justify-center">
 
           <h3 class="text-sm font-bold uppercase tracking-[0.2em] text-base-content/50 mb-8 flex items-center gap-4">
-            Especificaciones Técnicas
+            {LANDING_PRICING.specTitle}
             <span class="flex-1 h-px bg-base-content/10"></span>
           </h3>
 
           <!-- Grid de 2 columnas para los 10 features -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-0">
             {
-              features.map((feature, index) => {
+              LANDING_PRICING.features.map((feature, index) => {
                 const num = (index + 1).toString().padStart(2, '0');
                 return (
                   <div class="group relative flex items-start gap-4 py-5 border-b border-base-content/10 transition-colors">

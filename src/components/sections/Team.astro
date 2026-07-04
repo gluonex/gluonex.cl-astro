@@ -1,60 +1,23 @@
 ---
 import { Globe } from "@lucide/astro";
 import Tag from "../Tag.astro";
-
-const team = [
-  {
-    name: "Álvaro",
-    role: "Ing. Civil en Informática",
-    description:
-      "Apasionado por la tecnología, me especializo en desarrollo web y móvil, creando soluciones innovadoras que impulsan el éxito de nuestros clientes.",
-    image: "/alvaro-gluonex.webp",
-    linkedin: "https://www.linkedin.com/in/alvaroloyola/",
-    portfolio: "https://alvaroloyola.dev",
-  },
-  {
-    name: "Alejandro",
-    role: "Ing. Civil en Informática",
-    description:
-      "Diseño aplicaciones full stack equilibrando un alto rendimiento con una experiencia de usuario intuitiva, contribuyendo directamente a la entrega de valor real.",
-    image: "/ale-gluonex.webp",
-    linkedin: "https://www.linkedin.com/in/alejandroyaneez/",
-    portfolio: "https://alejandroyanez.dev",
-  },
-  {
-    name: "Anaís",
-    role: "Ing. Civil en Informática",
-    description:
-      "Diseño la arquitectura del software y optimizo el rendimiento. Me aseguro de que la base técnica de cada proyecto sea robusta, segura y escalable.",
-    image: "/anais-gluonex.webp",
-    linkedin: "https://www.linkedin.com/in/anaissaldiasn/",
-  },
-  {
-    name: "Rocío",
-    role: "Ing. Civil en Informática",
-    description:
-      "Desarrollo de software y diseño de interfaces. Combinando código escalable con un apartado visual atractivo.",
-    image: "/rocio-gluonex.webp",
-    linkedin: "https://www.linkedin.com/in/rociorivastp/",
-    portfolio: "https://rociorivas.dev",
-  },
-];
+import { TEAM } from "../../lib/homepage";
 ---
 
 <section id="team" class="py-20 md:py-32 bg-surface relative overflow-hidden">
   <div class="container mx-auto px-6 lg:px-12 relative z-10">
     <!-- Header -->
     <div class="mb-14 md:mb-18 animate-on-scroll">
-      <Tag class="mb-6">Sobre Nosotros</Tag>
+      <Tag class="mb-6">{TEAM.tag}</Tag>
       <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-base-content tracking-tight leading-tight">
-        El equipo detrás de la magia.
+        {TEAM.headline}
       </h2>
     </div>
 
     <!-- Team Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
       {
-        team.map((member) => (
+        TEAM.members.map((member) => (
           <div class="group animate-on-scroll">
             <!-- Image -->
             <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-5 bg-base-300">

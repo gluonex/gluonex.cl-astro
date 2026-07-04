@@ -1,16 +1,7 @@
 ---
 import { Menu, X } from "@lucide/astro";
-
-const WHATSAPP_NUMBER = "56973789128";
-const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=Hola%20GluonEX%2C%20quiero%20cotizar%20un%20proyecto.`;
-
-const navLinks = [
-  { href: "#hero", label: "Inicio" },
-  { href: "#about", label: "Nosotros" },
-  { href: "#services", label: "Servicios" },
-  { href: "#team", label: "Equipo" },
-  { href: "#contact", label: "Contacto" },
-];
+import { NAV_LINKS, WHATSAPP_QUOTE_URL, WHATSAPP_CTA } from "../../lib/homepage";
+import { SITE } from "../../lib/constants";
 ---
 
 <header
@@ -21,14 +12,14 @@ const navLinks = [
     >
     <a href="/" class="relative z-50">
       <img
-        src="/logo-texto-light.webp"
+        src={SITE.logo.light}
         alt="GluonEX Logo"
         width="159"
         height="40"
         class="h-10 w-auto dark:hidden"
       />
       <img
-        src="/logo-texto-dark.webp"
+        src={SITE.logo.dark}
         alt="GluonEX Logo"
         width="159"
         height="40"
@@ -38,7 +29,7 @@ const navLinks = [
 
     <div class="hidden lg:flex items-center gap-6 xl:gap-8">
       {
-        navLinks.map((link) => (
+        NAV_LINKS.map((link) => (
           <a
             href={link.href}
             class="text-base-content/70 hover:text-base-content font-medium tracking-tight transition-colors relative group text-[0.9rem] "
@@ -68,7 +59,7 @@ const navLinks = [
 >
   <div class="flex flex-col items-center justify-center h-full gap-8 px-6">
     {
-      navLinks.map((link) => (
+      NAV_LINKS.map((link) => (
         <a
           href={link.href}
           class="text-xl text-base-content/80 hover:text-secondary dark:hover:text-primary font-medium tracking-tight transition-colors mobile-nav-link"
@@ -79,12 +70,12 @@ const navLinks = [
     }
 
     <a
-      href={whatsappHref}
+      href={WHATSAPP_QUOTE_URL}
       target="_blank"
       rel="noopener noreferrer"
       class="bg-secondary dark:bg-primary text-white text-base font-bold px-8 py-3 rounded-full hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 mt-4"
     >
-      Cotizar Ahora
+      {WHATSAPP_CTA}
     </a>
   </div>
 </div>

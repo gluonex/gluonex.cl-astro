@@ -1,6 +1,7 @@
 ---
 import GlobeIcon from "./assets/GlobeIcon.astro";
 import Tag from "../Tag.astro";
+import { ABOUT } from "../../lib/homepage";
 ---
 
 <section id="about" class="py-20 md:py-32 bg-base-200 relative overflow-hidden">
@@ -20,7 +21,7 @@ import Tag from "../Tag.astro";
           <!-- Floating quote card -->
           <div class="absolute -bottom-4 -right-2 md:-bottom-8 md:-right-6 z-20 bg-surface/80 dark:bg-base-100/90 p-5 md:p-6 rounded-2xl backdrop-blur-xl border border-base-300/50 max-w-[16rem] md:max-w-xs shadow-sm">
             <p class="text-base-content font-medium text-sm md:text-base leading-snug">
-              "No solo hacemos páginas web; construimos herramientas que escalan contigo."
+              {ABOUT.quote}
             </p>
           </div>
         </div>
@@ -28,52 +29,46 @@ import Tag from "../Tag.astro";
 
       <!-- Right: Content -->
       <div class="lg:col-span-7 pl-0 lg:pl-12 mt-8 lg:mt-0 animate-on-scroll">
-        <Tag class="mb-6">Nuestra Esencia</Tag>
+        <Tag class="mb-6">{ABOUT.tag}</Tag>
         <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-base-content mb-10 tracking-tight leading-tight">
-          Arquitectos de tu crecimiento digital.
+          {ABOUT.headline}
         </h2>
         
         <!-- Mission / Vision -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
           <div class="space-y-3">
             <h3 class="text-lg md:text-xl font-semibold text-base-content">
-              Misión
+              {ABOUT.mission.title}
             </h3>
             <p class="text-sm md:text-base text-base-content/60 leading-relaxed">
-              Ofrecer paquetes de páginas web y servicios digitales con un precio base competitivo, adaptados a las necesidades específicas de cada cliente. Como profesionales, nos comprometemos a combinar creatividad, tecnología y un enfoque personalizado para garantizar resultados efectivos, construir relaciones duraderas y mejorando con cada proyecto.
+              {ABOUT.mission.text}
             </p>
           </div>
           <div class="space-y-3">
             <h3 class="text-lg md:text-xl font-semibold text-base-content">
-              Visión
+              {ABOUT.vision.title}
             </h3>
             <p class="text-sm md:text-base text-base-content/60 leading-relaxed">
-              Ser reconocidos como la agencia digital emergente que impulsa el éxito de pymes y emprendedores en Chile, ofreciendo soluciones web personalizadas y accesibles. Buscamos convertirnos en un referente de innovación y calidad, demostrando que el talento joven puede transformar la presencia digital de nuestros clientes mientras crecemos y escalamos de manera sostenible.
+              {ABOUT.vision.text}
             </p>
           </div>
         </div>
 
-        <!-- Stats -->
-        <div class="mt-12 pt-10 border-t border-base-300/50">
-          <div class="flex gap-10 md:gap-16">
-            <div>
-              <div class="text-4xl md:text-5xl font-light text-secondary dark:text-primary mb-1">
-                +3
-              </div>
-              <div class="text-xs md:text-sm font-medium text-base-content/50 uppercase tracking-wider">
-                Años de Experiencia
-              </div>
-            </div>
-            <div>
-              <div class="text-4xl md:text-5xl font-light text-secondary dark:text-primary mb-1">
-                100%
-              </div>
-              <div class="text-xs md:text-sm font-medium text-base-content/50 uppercase tracking-wider">
-                Desarrollo a Medida
-              </div>
-            </div>
-          </div>
-        </div>
+         <!-- Stats -->
+         <div class="mt-12 pt-10 border-t border-base-300/50">
+           <div class="flex gap-10 md:gap-16">
+             {ABOUT.stats.map((stat) => (
+               <div>
+                 <div class="text-4xl md:text-5xl font-light text-secondary dark:text-primary mb-1">
+                   {stat.value}
+                 </div>
+                 <div class="text-xs md:text-sm font-medium text-base-content/50 uppercase tracking-wider">
+                   {stat.label}
+                 </div>
+               </div>
+             ))}
+           </div>
+         </div>
       </div>
     </div>
   </div>

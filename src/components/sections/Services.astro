@@ -1,45 +1,6 @@
 ---
-import { Globe, Code, Search, Zap, Wrench, Lightbulb } from "@lucide/astro";
 import Tag from "../Tag.astro";
-
-const services = [
-  {
-    icon: Globe,
-    title: "Diseño Web",
-    description:
-      "Sitios web modernos y plataformas interactivas, adaptadas para destacar la identidad de tu negocio.",
-  },
-  {
-    icon: Code,
-    title: "Desarrollo de Software",
-    description:
-      "Aplicaciones web a medida, herramientas de gestión y plataformas internas escalables y seguras.",
-  },
-  {
-    icon: Search,
-    title: "Optimización SEO",
-    description:
-      "Mejoramos tu visibilidad en buscadores para atraer tráfico relevante y aumentar conversiones.",
-  },
-  {
-    icon: Zap,
-    title: "Rendimiento Web",
-    description:
-      "Aceleramos la velocidad de carga y optimizamos la experiencia de usuario para maximizar engagement.",
-  },
-  {
-    icon: Wrench,
-    title: "Mantenimiento Integral",
-    description:
-      "Soporte técnico proactivo, actualizaciones, backups y resolución de incidencias 24/7.",
-  },
-  {
-    icon: Lightbulb,
-    title: "Consultoría Tecnológica",
-    description:
-      "Asesoría en digitalización, estrategias IT y adopción de herramientas innovadoras.",
-  },
-];
+import { SERVICES } from "../../lib/homepage";
 ---
 
 <section id="services" class="py-20 md:py-32 bg-surface relative overflow-hidden">
@@ -54,16 +15,16 @@ const services = [
   <div class="container mx-auto px-6 lg:px-12 relative z-10">
     <!-- Header -->
     <div class="mb-14 md:mb-18 animate-on-scroll">
-      <Tag class="mb-6">Nuestros Servicios</Tag>
+      <Tag class="mb-6">{SERVICES.tag}</Tag>
       <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-base-content tracking-tight leading-tight max-w-2xl">
-        Lo que necesitas para tu ecosistema digital.
+        {SERVICES.headline}
       </h2>
     </div>
 
     <!-- Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
       {
-        services.map((service, index) => (
+        SERVICES.items.map((service, index) => (
           <div class="group relative bg-surface border border-base-300/60 hover:border-secondary/30 dark:hover:border-primary/30 p-7 md:p-8 rounded-2xl transition-all duration-300 hover:bg-secondary/[0.03] dark:hover:bg-primary/[0.03] animate-on-scroll">
             <!-- Icon -->
             <div class="w-11 h-11 md:w-12 md:h-12 bg-secondary/10 dark:bg-primary/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-secondary/15 dark:group-hover:bg-primary/15 transition-colors">

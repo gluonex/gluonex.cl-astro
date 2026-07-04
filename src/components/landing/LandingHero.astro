@@ -1,44 +1,6 @@
 ---
-import { Clock, Code, Globe, Search, ArrowRight, Zap, Layers3, ArrowLeft } from "@lucide/astro";
-
-// Reestructuramos las métricas para un layout simétrico ("Esquinas")
-const metrics = [
- {
-  icon: Zap,
-  value: "7-10",
-  label: "días",
-  position: "top-[5%] -left-[5%] lg:-left-[10%]",
-  layout: "flex-row", // Icono a la izquierda, texto a la derecha
-  connector: "right-[-40px] top-1/2 w-10 h-px bg-gradient-to-r from-secondary/50 to-transparent", // Línea apuntando al centro
- },
- {
-  icon: Code,
-  value: "100%",
-  label: "propio",
-  position: "top-[5%] -right-[3%] lg:-right-[10%]",
-  layout: "flex-row-reverse text-right", // Icono a la derecha, texto a la izquierda
-  connector: "left-[-40px] top-1/2 w-10 h-px bg-gradient-to-l from-secondary/50 to-transparent",
- },
- {
-  icon: Layers3,
-  value: "$0",
-  label: "hosting",
-  position: "bottom-[5%] -left-[3%] lg:-left-[5%]",
-  layout: "flex-row",
-  connector: "right-[-40px] top-1/2 w-10 h-px bg-gradient-to-r from-secondary/50 to-transparent",
- },
- {
-  icon: Search,
-  value: "100%",
-  label: "SEO",
-  position: "bottom-[3%] -right-[2%] lg:-right-[5%]",
-  layout: "flex-row-reverse text-right",
-  connector: "left-[-40px] top-1/2 w-10 h-px bg-gradient-to-l from-secondary/50 to-transparent",
- },
-] as const;
-
-const whatsappHref =
- "https://wa.me/56973789128?text=Hola%20GluonEX%2C%20quiero%20contratar%20el%20servicio%20de%20Landing%20Page%20por%20%24119.990%20%2B%20IVA.";
+import { ArrowRight } from "@lucide/astro";
+import { LANDING_HERO } from "../../lib/landing";
 ---
 
 <section
@@ -67,21 +29,21 @@ const whatsappHref =
         <h1 class="text-6xl md:text-7xl lg:text-8xl font-black text-base-content leading-[0.95] tracking-tighter mb-8 max-w-3xl">
           Tu página web,<span class="block"></span>
           <span class="bg-linear-to-r from-secondary to-secondary/50 dark:from-primary  dark:to-primary/50 bg-clip-text text-transparent pb-2 inline-block animate-gradient-x bg-size-[200%_200%]">
-            en fácil</span
+            {LANDING_HERO.headline.line2}</span
           >
         </h1>
         <p class="text-lg md:text-xl text-base-content/80 max-w-xl leading-relaxed mb-12 font-normal">
-          Creamos experiencias digitales a medida que convierten visitas en clientes. <strong class="font-semibold text-base-content">Sin plantillas</strong>, código 100% tuyo, optimizado y entregado en tiempo récord.
+          {LANDING_HERO.description}
         </p>
 
         <div class="flex flex-wrap gap-6 items-center">
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden bg-secondary dark:bg-primary text-white px-10 py-5 rounded-2xl font-bold transition-all duration-300 hover:-translate-y-0.5 text-lg flex items-center gap-2.5">
+          <a href={LANDING_HERO.cta.primary.href} target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden bg-secondary dark:bg-primary text-white px-10 py-5 rounded-2xl font-bold transition-all duration-300 hover:-translate-y-0.5 text-lg flex items-center gap-2.5">
             <div class="absolute inset-0 -translate-x-full group-hover:translate-x-full bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 ease-in-out"></div>
-            Contratar Ahora
+            {LANDING_HERO.cta.primary.label}
             <ArrowRight class="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </a>
-          <a href="#pricing" class="group bg-base-200 hover:bg-base-300 text-base-content px-10 py-5 rounded-2xl font-bold transition-all duration-300 text-lg border border-base-300">
-            <span class="relative z-10 flex items-center gap-2">Ver Plan <span class="dark:text-primary text-secondary opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all">-&gt;</span></span>
+          <a href={LANDING_HERO.cta.secondary.href} class="group bg-base-200 hover:bg-base-300 text-base-content px-10 py-5 rounded-2xl font-bold transition-all duration-300 text-lg border border-base-300">
+            <span class="relative z-10 flex items-center gap-2">{LANDING_HERO.cta.secondary.label} <span class="dark:text-primary text-secondary opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all">-&gt;</span></span>
           </a>
         </div>
       </div>
@@ -122,7 +84,7 @@ const whatsappHref =
         </div>
 
         <!-- 3. Las Métricas: Estructuradas y con conectores -->
-        {metrics.map(({ icon: Icon, value, label, position, layout, connector }) => (
+        {LANDING_HERO.metrics.map(({ icon: Icon, value, label, position, layout, connector }) => (
           <div class={`absolute ${position} flex ${layout} items-center gap-4 group z-20`}>
 
             <!-- Contenedor del Icono -->

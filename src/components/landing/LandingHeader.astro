@@ -1,5 +1,7 @@
 ---
-import { Menu, X, ArrowLeft } from "@lucide/astro";
+import { Menu, X } from "@lucide/astro";
+import { LANDING_NAV_LINKS } from "../../lib/landing";
+import { SITE } from "../../lib/constants";
 ---
 
 <header
@@ -12,14 +14,14 @@ import { Menu, X, ArrowLeft } from "@lucide/astro";
     <div class="flex items-center gap-5 relative z-50">
       <a href="/" aria-label="Ir a página principal">
         <img
-          src="/logo-texto-light.webp"
+          src={SITE.logo.light}
           alt="GluonEX Logo"
           width="159"
           height="40"
           class="h-10 w-auto dark:hidden"
         />
         <img
-          src="/logo-texto-dark.webp"
+          src={SITE.logo.dark}
           alt="GluonEX Logo"
           width="159"
           height="40"
@@ -30,36 +32,12 @@ import { Menu, X, ArrowLeft } from "@lucide/astro";
 
     <!-- Desktop Nav -->
     <div class="hidden lg:flex items-center space-x-8 xl:space-x-12">
-      <a
-        href="#hero-landing"
-        class="text-base-content hover:text-primary font-semibold tracking-tight transition-colors"
-        >Inicio</a
-      >
-      <a
-        href="#philosophy"
-        class="text-base-content hover:text-primary font-semibold tracking-tight transition-colors"
-        >Filosofía</a
-      >
-      <a
-        href="#features"
-        class="text-base-content hover:text-primary font-semibold tracking-tight transition-colors"
-        >Características</a
-      >
-      <a
-        href="#process"
-        class="text-base-content hover:text-primary font-semibold tracking-tight transition-colors"
-        >Proceso</a
-      >
-      <a
-        href="#pricing"
-        class="text-base-content hover:text-primary font-semibold tracking-tight transition-colors"
-        >Precios</a
-      >
-      <a
-        href="#faq"
-        class="text-base-content hover:text-primary font-semibold tracking-tight transition-colors"
-        >FAQ</a
-      >
+      {LANDING_NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          class="text-base-content hover:text-primary font-semibold tracking-tight transition-colors"
+        >{link.label}</a>
+      ))}
     </div>
 
     <!-- Hamburger Button -->
@@ -82,36 +60,12 @@ import { Menu, X, ArrowLeft } from "@lucide/astro";
   <div class="flex flex-col items-center justify-start pt-12 space-y-8 px-6">
     <!-- Back link visible in mobile menu too -->
 
-    <a
-      href="#hero-landing"
-      class="text-2xl text-base-content hover:text-primary font-semibold tracking-tight transition-colors mobile-nav-link-landing"
-      >Inicio</a
-    >
-    <a
-      href="#philosophy"
-      class="text-2xl text-base-content hover:text-primary font-semibold tracking-tight transition-colors mobile-nav-link-landing"
-      >Filosofía</a
-    >
-    <a
-      href="#features"
-      class="text-2xl text-base-content hover:text-primary font-semibold tracking-tight transition-colors mobile-nav-link-landing"
-      >Características</a
-    >
-    <a
-      href="#process"
-      class="text-2xl text-base-content hover:text-primary font-semibold tracking-tight transition-colors mobile-nav-link-landing"
-      >Proceso</a
-    >
-    <a
-      href="#pricing"
-      class="text-2xl text-base-content hover:text-primary font-semibold tracking-tight transition-colors mobile-nav-link-landing"
-      >Precios</a
-    >
-    <a
-      href="#faq"
-      class="text-2xl text-base-content hover:text-primary font-semibold tracking-tight transition-colors mobile-nav-link-landing"
-      >FAQ</a
-    >
+    {LANDING_NAV_LINKS.map((link) => (
+      <a
+        href={link.href}
+        class="text-2xl text-base-content hover:text-primary font-semibold tracking-tight transition-colors mobile-nav-link-landing"
+      >{link.label}</a>
+    ))}
   </div>
 </div>
 

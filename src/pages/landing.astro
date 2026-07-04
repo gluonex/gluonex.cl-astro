@@ -7,11 +7,13 @@ import LandingFeatures from "../components/landing/LandingFeatures.astro";
 import LandingProcess from "../components/landing/LandingProcess.astro";
 import LandingPricing from "../components/landing/LandingPricing.astro";
 import LandingFAQ from "../components/landing/LandingFAQ.astro";
+import { LANDING_METADATA } from "../lib/metadata";
+import { LANDING_STICKY_CTA } from "../lib/landing";
 ---
 
 <Layout
-  title="Landing Page GluonEX | Tu web publicada en 7 días | $119.990"
-  description="Diseño web a medida para tu negocio. Sin templates, sin letra chica. Incluye dominio, hosting y SEO. Código 100% tuyo."
+  title={LANDING_METADATA.title}
+  description={LANDING_METADATA.description}
 >
   <LandingHeader />
   <main class="flex-1">
@@ -34,19 +36,19 @@ import LandingFAQ from "../components/landing/LandingFAQ.astro";
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
         <div class="hidden sm:block">
           <p class="text-sm font-bold text-base-content">
-            Landing Page GluonEX
+            {LANDING_STICKY_CTA.title}
           </p>
           <p class="text-xs text-base-content/50">
-            $119.990 + IVA · Entrega en 7-10 días hábiles
+            {LANDING_STICKY_CTA.subtitle}
           </p>
         </div>
         <a
-          href="https://wa.me/56973789128?text=Hola%20GluonEX%2C%20quiero%20contratar%20el%20servicio%20de%20Landing%20Page%20por%20%24119.990%20%2B%20IVA."
+          href={LANDING_STICKY_CTA.href}
           target="_blank"
           rel="noopener noreferrer"
           class="bg-secondary dark:bg-primary text-white px-6 py-3 rounded-xl font-bold text-sm hover:scale-105 transition-transform shadow-lg shrink-0"
         >
-          Contratar →
+          {LANDING_STICKY_CTA.button}
         </a>
       </div>
     </div>

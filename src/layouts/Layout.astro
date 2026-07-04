@@ -1,6 +1,8 @@
 ---
 import "../styles/globals.css";
 import ThemeToggle from "../components/ThemeToggle.astro";
+import { DEFAULT_METADATA } from "../lib/metadata";
+import { SITE } from "../lib/constants";
 
 interface Props {
   title?: string;
@@ -8,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = "GluonEX | Agencia de Servicios TI",
-  description = "Soluciones de alto nivel a tu alcance. Desarrollo de software a medida para pymes y startups en Chile.",
+  title = DEFAULT_METADATA.title,
+  description = DEFAULT_METADATA.description,
 } = Astro.props;
 ---
 
@@ -43,8 +45,8 @@ const {
     <meta property="og:description" content={description} />
     <meta property="og:image" content="/world.webp" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://gluonex.cl" />
-    <link rel="canonical" href="https://gluonex.cl" />
+    <meta property="og:url" content={SITE.url} />
+    <link rel="canonical" href={SITE.url} />
     <link
       rel="preload"
       href="/fonts/inter-latin.woff2"

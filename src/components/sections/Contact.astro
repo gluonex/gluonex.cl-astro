@@ -1,7 +1,7 @@
 ---
 import { Phone, Mail, Send } from "@lucide/astro";
-
-const WHATSAPP_NUMBER = "56973789128";
+import { CONTACT } from "../../lib/homepage";
+import { SITE } from "../../lib/constants";
 ---
 
 <section id="contact" class="py-16 md:py-32 bg-base-200 relative overflow-hidden">
@@ -11,21 +11,21 @@ const WHATSAPP_NUMBER = "56973789128";
         <!-- Form -->
         <div class="p-6 sm:p-10 md:p-12 lg:p-16">
           <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-base-content mb-2">
-            Hablemos de tu proyecto.
+            {CONTACT.headline}
           </h2>
           <p class="text-base-content/60 mb-8">
-            Cuéntanos qué necesitas y te responderemos en menos de 24 horas.
+            {CONTACT.subtext}
           </p>
           
           <form id="contact-form" class="space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div class="space-y-2">
                 <label class="text-xs font-bold text-base-content uppercase tracking-wider">
-                  Nombre completo *
+                  {CONTACT.form.name.label}
                 </label>
                 <input
                   class="w-full bg-surface border border-base-300 rounded-xl px-4 py-3.5 text-base-content focus:outline-none focus:ring-2 focus:ring-secondary/10 dark:focus:ring-primary/10 focus:border-secondary dark:focus:border-primary transition-all"
-                  placeholder="Ej. Juan Pérez"
+                  placeholder={CONTACT.form.name.placeholder}
                   type="text"
                   name="nombre"
                   required
@@ -34,11 +34,11 @@ const WHATSAPP_NUMBER = "56973789128";
               </div>
               <div class="space-y-2">
                 <label class="text-xs font-bold text-base-content uppercase tracking-wider">
-                  Empresa
+                  {CONTACT.form.company.label}
                 </label>
                 <input
                   class="w-full bg-surface border border-base-300 rounded-xl px-4 py-3.5 text-base-content focus:outline-none focus:ring-2 focus:ring-secondary/10 dark:focus:ring-primary/10 focus:border-secondary dark:focus:border-primary transition-all"
-                  placeholder="Ej. Mi Negocio SPA"
+                  placeholder={CONTACT.form.company.placeholder}
                   type="text"
                   name="empresa"
                 />
@@ -47,11 +47,11 @@ const WHATSAPP_NUMBER = "56973789128";
             
             <div class="space-y-2">
               <label class="text-xs font-bold text-base-content uppercase tracking-wider">
-                Email de contacto *
+                  {CONTACT.form.email.label}
               </label>
               <input
                 class="w-full bg-surface border border-base-300 rounded-xl px-4 py-3.5 text-base-content focus:outline-none focus:ring-2 focus:ring-secondary/10 dark:focus:ring-primary/10 focus:border-secondary dark:focus:border-primary transition-all"
-                placeholder="hola@tuempresa.cl"
+                  placeholder={CONTACT.form.email.placeholder}
                 type="email"
                 name="email"
                 required
@@ -60,12 +60,12 @@ const WHATSAPP_NUMBER = "56973789128";
             
             <div class="space-y-2">
               <label class="text-xs font-bold text-base-content uppercase tracking-wider">
-                Cuéntanos qué necesitas *
+                  {CONTACT.form.message.label}
               </label>
               <textarea
                 name="mensaje"
                 class="w-full bg-surface border border-base-300 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-secondary/10 dark:focus:ring-primary/10 focus:border-secondary dark:focus:border-primary transition-all text-base-content resize-none"
-                placeholder="Describe brevemente tu idea, problema actual o requerimiento..."
+                  placeholder={CONTACT.form.message.placeholder}
                 rows="4"
                 required
                 minlength="10"
@@ -76,7 +76,7 @@ const WHATSAPP_NUMBER = "56973789128";
               class="cursor-pointer group bg-secondary text-white w-full py-4 rounded-xl text-base font-bold hover:bg-secondary/90 dark:hover:bg-primary/90 transition-all dark:bg-primary/80 flex items-center justify-center gap-2"
               type="submit"
             >
-              <span>Enviar Mensaje</span>
+              <span>{CONTACT.form.submit}</span>
               <Send class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </button>
           </form>
@@ -86,11 +86,11 @@ const WHATSAPP_NUMBER = "56973789128";
         <div class="bg-secondary p-6 sm:p-10 md:p-12 lg:p-16 text-white flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/10 dark:bg-primary/60">
           <div>
             <h3 class="text-xl md:text-2xl font-bold mb-8">
-              Información de Contacto
+              {CONTACT.info.title}
             </h3>
             <div class="space-y-4">
               <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                href={CONTACT.info.items[0].href}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="group flex gap-4 items-start hover:bg-white/5 p-3 rounded-xl transition-colors"
@@ -100,16 +100,16 @@ const WHATSAPP_NUMBER = "56973789128";
                 </div>
                 <div>
                   <p class="text-xs uppercase font-bold text-white/60 tracking-wider mb-0.5">
-                    Teléfono
+                    {CONTACT.info.items[0].label}
                   </p>
                   <p class="text-base md:text-lg font-medium text-white">
-                    +56 9 7378 9128
+                    {CONTACT.info.items[0].value}
                   </p>
                 </div>
               </a>
               
               <a
-                href="mailto:contacto@gluonex.cl"
+                href={CONTACT.info.items[1].href}
                 class="group flex gap-4 items-start hover:bg-white/5 p-3 rounded-xl transition-colors"
               >
                 <div class="w-11 h-11 bg-white/10 border border-white/20 rounded-xl flex items-center justify-center shrink-0 group-hover:border-white/40 transition-colors">
@@ -117,16 +117,16 @@ const WHATSAPP_NUMBER = "56973789128";
                 </div>
                 <div>
                   <p class="text-xs uppercase font-bold text-white/60 tracking-wider mb-0.5">
-                    Correo
+                    {CONTACT.info.items[1].label}
                   </p>
                   <p class="text-base md:text-lg font-medium text-white">
-                    contacto@gluonex.cl
+                    {CONTACT.info.items[1].value}
                   </p>
                 </div>
               </a>
               
               <a
-                href="https://www.linkedin.com/company/gluonex/"
+                href={CONTACT.info.items[2].href}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="group flex gap-4 items-start hover:bg-white/5 p-3 rounded-xl transition-colors"
@@ -138,16 +138,16 @@ const WHATSAPP_NUMBER = "56973789128";
                 </div>
                 <div>
                   <p class="text-xs uppercase font-bold text-white/60 tracking-wider mb-0.5">
-                    LinkedIn
+                    {CONTACT.info.items[2].label}
                   </p>
                   <p class="text-base md:text-lg font-medium text-white">
-                    GluonEX
+                    {CONTACT.info.items[2].value}
                   </p>
                 </div>
               </a>
               
               <a
-                href="https://www.instagram.com/gluonex.cl"
+                href={CONTACT.info.items[3].href}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="group flex gap-4 items-start hover:bg-white/5 p-3 rounded-xl transition-colors"
@@ -159,10 +159,10 @@ const WHATSAPP_NUMBER = "56973789128";
                 </div>
                 <div>
                   <p class="text-xs uppercase font-bold text-white/60 tracking-wider mb-0.5">
-                    Instagram
+                    {CONTACT.info.items[3].label}
                   </p>
                   <p class="text-base md:text-lg font-medium text-white">
-                    @gluonex.cl
+                    {CONTACT.info.items[3].value}
                   </p>
                 </div>
               </a>
@@ -175,7 +175,7 @@ const WHATSAPP_NUMBER = "56973789128";
 </section>
 
 <script>
-  const WHATSAPP_NUMBER = "56973789128";
+  import { SITE } from "../../lib/constants";
 
   document.getElementById("contact-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -188,7 +188,7 @@ const WHATSAPP_NUMBER = "56973789128";
     const mensaje = data.get("mensaje") || "";
 
     const text = `Hola GluonEX, soy ${nombre}${empresa ? ` de ${empresa}` : ""}.${email ? ` Mi email es ${email}.` : ""} ${mensaje}`;
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    const url = `https://wa.me/${SITE.phone.raw}?text=${encodeURIComponent(text)}`;
 
     window.open(url, "_blank");
   });

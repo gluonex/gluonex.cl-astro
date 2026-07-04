@@ -1,9 +1,10 @@
 ---
 import { Rocket } from "@lucide/astro";
+import { FLOATING_BADGE } from "../lib/homepage";
 ---
 
 <a
-  href="/landing"
+  href={FLOATING_BADGE.href}
   id="premium-floating-badge"
   class="fixed bottom-6 left-1/2 -translate-x-1/2 md:bottom-8 md:left-8 md:translate-x-0 z-50 group flex items-center"
 >
@@ -57,14 +58,14 @@ import { Rocket } from "@lucide/astro";
         <span
           class="text-[9px] font-bold uppercase tracking-widest text-base-content/50 leading-none mt-px"
         >
-          Cupos Disponibles
+          {FLOATING_BADGE.status}
         </span>
       </div>
 
       <span
         class="font-bold text-sm md:text-base text-base-content whitespace-nowrap tracking-tight leading-none group-hover:text-secondary dark:group-hover:text-primary transition-colors"
       >
-        ¡Lanza tu Página!
+        {FLOATING_BADGE.text}
       </span>
     </div>
   </div>

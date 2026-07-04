@@ -1,64 +1,8 @@
 ---
 import {
-  Rocket,
-  Palette,
-  Layout,
-  Code,
-  RefreshCw,
-  CheckCircle,
-  MoveHorizontal, // Nuevo icono para el indicador móvil
+  MoveHorizontal,
 } from "@lucide/astro";
-
-const steps = [
-  {
-    icon: Rocket,
-    label: "Paso 01",
-    title: "Kickoff",
-    description:
-      "Reunión inicial para entender tu negocio y objetivos. Definimos el alcance exacto.",
-    delay: "delay-100",
-  },
-  {
-    icon: Palette,
-    label: "Paso 02",
-    title: "Dirección Creativa",
-    description:
-      "Proponemos la paleta, tipografía y estilo visual. Aprobas antes de diseñar.",
-    delay: "delay-200",
-  },
-  {
-    icon: Layout,
-    label: "Paso 03",
-    title: "Diseño",
-    description:
-      "Diseñamos los mockups completos de tu sitio. Iteras con nosotros hasta que te convenza.",
-    delay: "delay-300",
-  },
-  {
-    icon: Code,
-    label: "Paso 04",
-    title: "Desarrollo",
-    description:
-      "Convertimos el diseño en código limpio y optimizado. Sin plantillas recicladas.",
-    delay: "delay-400",
-  },
-  {
-    icon: RefreshCw,
-    label: "Paso 05",
-    title: "Revisiones",
-    description:
-      "Ajustes finales hasta que quedes 100% satisfecho. Revisiones hasta conformidad.",
-    delay: "delay-500",
-  },
-  {
-    icon: CheckCircle,
-    label: "Paso 06",
-    title: "Entrega",
-    description:
-      "Publicamos tu sitio, activamos dominio y hosting. Lista para recibir clientes.",
-    delay: "delay-600",
-  },
-] as const;
+import { LANDING_PROCESS } from "../../lib/landing";
 ---
 
 <section
@@ -82,13 +26,13 @@ const steps = [
     <!-- Header -->
     <div class="flex flex-col items-center text-center mb-16 md:mb-24 animate-fade-in-up">
       <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-base-content tracking-tighter mb-4 max-w-2xl">
-        De la Confirmación <br />
+        {LANDING_PROCESS.headline[0]} <br />
         <span class="text-transparent bg-clip-text bg-linear-to-r from-base-content to-base-content/80">
-          a la Entrega.
+          {LANDING_PROCESS.headline[1]}
         </span>
       </h2>
       <p class="text-base-content/60 text-lg font-medium mt-4">
-        6 pasos exactos. Cero improvisación.
+        {LANDING_PROCESS.subtitle}
       </p>
     </div>
 
@@ -106,10 +50,10 @@ const steps = [
       <!-- Wrapper del Carrusel (Móvil) / Pila (Desktop) -->
       <div class="flex md:flex-col overflow-x-auto snap-x snap-mandatory md:overflow-visible hide-scrollbar pb-8 pt-4 gap-6 md:gap-0">
         {
-          steps.map(({ icon: Icon, label, title, description, delay }, index) => {
+          LANDING_PROCESS.steps.map(({ icon: Icon, label, title, description, delay }, index) => {
             const isLeft = index % 2 === 0;
             const number = `0${index + 1}`;
-            const isLast = index === steps.length - 1;
+            const isLast = index === LANDING_PROCESS.steps.length - 1;
 
             // Compresión Vertical Segura (Evita que las cards colisionen si tienen mucho texto)
             const verticalCompression = index > 0 ? "md:-mt-6 lg:-mt-10" : "";
@@ -187,7 +131,7 @@ const steps = [
       <!-- ==================================== -->
       <div class="flex md:hidden items-center justify-center gap-3 mt-6 text-base-content/40 ">
         <MoveHorizontal class="w-5 h-5" />
-        <span class="text-[10px] font-bold uppercase tracking-[0.2em]">Desliza para explorar</span>
+        <span class="text-[10px] font-bold uppercase tracking-[0.2em]">{LANDING_PROCESS.scrollHint}</span>
       </div>
 
     </div>
